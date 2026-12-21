@@ -1,0 +1,27 @@
+# Local checkpoint, text, calibration and output data
+/base/v5/model*/
+/base/v5/cache/
+/base/v5/deps/
+/base/v5/data/*.parquet
+/base/v5/data/*.txt
+/base/v5/data/*.json
+/base/p7/grad/local/
+/base/p7/grad/*.npz
+/base/p7/grad/*.json
+/work/
+*.npz
+*.pt
+*.bin
+*.safetensors
+*.oq5
+*.oq6
+*.partial
+*.npy
+
+# Build and Python environments
+__pycache__/
+*.py[cod]
+*.so
+*.o
+.venv/
+.pytest_cache/
