@@ -1,0 +1,55 @@
+{
+  "pairs": 8,
+  "rejected_trials": 0,
+  "total_major_faults": 0,
+  "checked_repetitions": 12,
+  "tokens_s": {
+    "D": {
+      "median": 5.89992848445297,
+      "min": 5.498114726127322,
+      "max": 6.9897447149954095,
+      "mad": 0.3549195301205028
+    },
+    "v6": {
+      "median": 5.248230030939063,
+      "min": 5.061468000602329,
+      "max": 6.140223318990845,
+      "mad": 0.12597437275693846
+    }
+  },
+  "v6_over_D_medians": 0.8895412960968575,
+  "change_pct": -11.04587039031425,
+  "v6_over_D_by_pair": [
+    0.9316976830142581,
+    0.9097125974683635,
+    0.9165767755245824,
+    0.9205824637579815,
+    0.9082368546063254,
+    0.8819445094566325,
+    0.755356542441521,
+    0.7742353290732439
+  ],
+  "paired_ratio": {
+    "median": 0.9089747260373444,
+    "min": 0.755356542441521,
+    "max": 0.9316976830142581,
+    "mad": 0.017165347348775395
+  },
+  "page_warmup": "release inactive mapping and file cache, touch active pages, two untimed decode steps",
+  "env": {
+    "OQ_ARCHIVE_ONLY": "1",
+    "SIZE": "xl",
+    "OPENBLAS_NUM_THREADS": "1",
+    "QTHREADS": "6",
+    "OMP_NUM_THREADS": "6",
+    "OMP_WAIT_POLICY": "ACTIVE",
+    "OMP_DYNAMIC": "false",
+    "GOMP_SPINCOUNT": "1000000",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "batch": 1,
+  "prefix": 24,
+  "steps": 24,
+  "retries": 3,
+  "prompts": 2
+}

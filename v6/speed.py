@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import math
+import mmap
 import os
 from pathlib import Path
 import resource
@@ -46,12 +47,30 @@ def scheduled(names, index):
     return names if index % 4 in (0, 3) else names[::-1]
 
 
+def prepare_pages(models, active):
+    """Fuori cronometro, rendi residente un solo archivio alla volta.
+
+    Rilascia le pagine mappate dell'altro lettore, senza modificare i file.
+    Consiglia al kernel di liberare anche la cache del file non attivo.
+    """
+    for name, net in models.items():
+        data = getattr(net, 'file', None)
+        if name != active and data is not None:
+            data._mmap.madvise(mmap.MADV_DONTNEED)
+            with open(data.filename, 'rb') as f:
+                os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+    current = getattr(models[active], 'file', None)
+    if current is not None:
+        current[::mmap.PAGESIZE].sum()
+
+
 def measure(models, prompts, steps, pairs, retries, threads, stream):
     states = {}
     prefix = len(prompts[0])
     if len(prompts) != 2 or prefix == 0 or len(prompts[1]) != prefix:
         raise ValueError('Occorrono due prefissi della stessa lunghezza')
     for name, net in models.items():
+        prepare_pages(models, name)
         states[name] = [prepare(net, p, steps) for p in prompts]
         print('warm', name, flush=True)
 
@@ -64,8 +83,9 @@ def measure(models, prompts, steps, pairs, retries, threads, stream):
             trial = []
             for order, name in enumerate(scheduled(tuple(models), i), 1):
                 net = models[name]
+                prepare_pages(models, name)
                 state = states[name][p]
-                decode(net, state, prefix, 1)
+                decode(net, state, prefix, min(2, steps))
                 before = faults()
                 start = time.perf_counter_ns()
                 ids = decode(net, state, prefix, steps)
@@ -186,10 +206,10 @@ def main():
     parser.add_argument('--out', type=Path, default=Path('work/speed'))
     parser.add_argument('--only', choices=['D', 'v6'], help='Misura un solo modello')
     parser.add_argument('--threads', type=int, default=6)
-    parser.add_argument('--pairs', type=int, default=6)
+    parser.add_argument('--pairs', type=int, default=8)
     parser.add_argument('--steps', type=int, default=24)
     parser.add_argument('--prefix', type=int, default=24)
-    parser.add_argument('--retries', type=int, default=1)
+    parser.add_argument('--retries', type=int, default=3)
     parser.add_argument('--check-only', action='store_true',
                         help='Verifica soltanto la cache KV di v6 su 8 posizioni')
     opts = parser.parse_args()
@@ -227,7 +247,7 @@ def main():
     with (opts.out / 'speed.csv').open('w', newline='', encoding='utf-8') as stream:
         rows = measure(models, prompts, opts.steps, opts.pairs, opts.retries, opts.threads, stream)
     result = summarize(rows)
-    result.update(env=env, batch=1, prefix=opts.prefix, steps=opts.steps,
+    result.update(page_warmup="release inactive mapping and file cache, touch active pages, two untimed decode steps", env=env, batch=1, prefix=opts.prefix, steps=opts.steps,
                   retries=opts.retries, prompts=len(prompts))
     save(summary_file, result)
 

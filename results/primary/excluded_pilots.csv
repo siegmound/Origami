@@ -1,0 +1,9 @@
+pilot,variant,pair,attempt,order,prompt,prefix,steps,seconds,tokens_s,threads,repeated,matches_initial,major_faults,used
+1,D,1,1,1,0,24,24,4.946355378,4.852057356563029,6,False,True,7,False
+1,v6,1,1,2,0,24,24,5.976329134,4.0158430805728775,6,False,True,304,False
+1,D,1,2,1,0,24,24,16.953753602,1.4156157133939218,6,True,True,294811,False
+1,v6,1,2,2,0,24,24,5.592952225,4.291114787772034,6,True,True,2,False
+2,D,1,1,1,0,24,24,5.237788565,4.582086447775503,6,False,True,0,False
+2,v6,1,1,2,0,24,24,6.520892138,3.6804779916756845,6,False,True,61,False
+2,D,1,2,1,0,24,24,5.512128383,4.35403501740246,6,True,True,1,False
+2,v6,1,2,2,0,24,24,6.122373491,3.920048333425008,6,True,True,0,False

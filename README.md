@@ -4,6 +4,36 @@ Quantizzazione sperimentale di **Qwen2.5-7B base** per CPU. Ogni blocco di 64 pe
 
 L'esperimento verifica se conviene dedicare più memoria ai blocchi che pesano maggiormente sulla perdita logaritmica del modello. I tre obiettivi sono un archivio sotto 4.000.000.000 byte, un aumento di perplessità entro l'1% rispetto a BF16 e una velocità di generazione almeno pari a Origami v5 D.
 
+## Risultati del 21 dicembre 2026
+
+**Entrambe le varianti rientrano nei 4 GB e migliorano la perplessità di v5 D. Nessuna raggiunge il limite dell'1% o mantiene la velocità di generazione di D.** Le misure riguardano il checkpoint base, su CPU AMD EPYC 9V74 virtualizzata, con 3.712 predizioni su 58 articoli di WikiText-2 raw.
+
+| Variante | Byte | PPL ↓ | Δ PPL su BF16 | Top 1 | Recupero NLL su D |
+|---|---:|---:|---:|---:|---:|
+| BF16 | 15.231.233.024¹ | 7,8325 | — | 57,00% | 100% |
+| v5 D | 3.999.758.337 | 8,5823 | +9,57% | 55,28% | 0% |
+| v6 A | 3.996.552.227 | 8,3585 | +6,72% | 56,03% | 28,90% |
+| v6 B | 3.996.551.229 | 8,4155 | +7,44% | 55,39% | 21,47% |
+
+¹ Per BF16 si conta il solo contenuto dei parametri. Per gli archivi Origami si contano tutti i byte del file, compresi indice e tokenizer. La dimensione effettiva di entrambe le versioni v6 è circa 4,198 bit per parametro.
+
+Rispetto a v5 D, la PPL scende del 2,61% con A (IC 95% da −4,73% a −0,47%) e dell'1,94% con B (da −3,29% a −0,59%). A ha la PPL più bassa tra le due, ma la differenza di B rispetto ad A è +0,68% con intervallo da −0,91% a +2,25%. Il campione non stabilisce un vincitore tra le due politiche. La soglia dell'1% rispetto a BF16 richiederebbe una PPL massima di 7,9109.
+
+| Sessione CPU | v5 D, token/s | v6, token/s | Variazione fra mediane | Coppie vinte da v6 |
+|---|---:|---:|---:|---:|
+| A contro D | 4,913 | 4,317 | −12,13% | 0 su 8 |
+| B contro D | 5,900 | 5,248 | −11,05% | 0 su 8 |
+
+La velocità del riferimento è variata fra sessioni. Per questo il confronto usa la misura di D ottenuta accanto a ciascuna candidata. Entrambi i lettori incrementali hanno riprodotto il token più probabile del percorso denso in 8 posizioni su 8. La verifica della cache KV ha confrontato tutti i 152.064 logit per posizione. Nessuna delle 16 coppie finali ha registrato page fault maggiori durante il decode.
+
+![Distribuzione dei blocchi per famiglia di matrici nelle varianti A e B](results/allocation.svg)
+
+Le tabelle per articolo e matrice, le impronte dei file, i tempi grezzi, i tentativi esclusi e il protocollo sono nella [cartella dei risultati](results/README.md). Per rigenerare il confronto statistico e il grafico bastano Python e NumPy, senza pesi e senza rete.
+
+```bash
+python v6/verify.py --results results --out work/check
+```
+
 ## Metodo
 
 Il riferimento è la variante D di v5, con gruppi a 4 o 5 bit e correzione di rango quattro. Per ogni blocco si somma il punteggio dei singoli coefficienti
@@ -22,11 +52,13 @@ Qui `x` è l'ingresso del canale e `g` la derivata della perdita rispetto all'us
 | Intermedia | 30% | 4 bit |
 | Bassa | 50% | 3 bit |
 
-La media dei codici è di quattro bit per coefficiente. L'archivio include anche scale, etichette, offset, tabelle, fattori, permutazioni, guadagni, tokenizer e indice.
+Queste quote definiscono la variante **v6 A**. La variante **v6 B** mantiene le due matrici del vocabolario a 4 bit e ridistribuisce i bit delle proiezioni secondo il beneficio stimato per bit aggiuntivo. Abbiamo fissato le due regole prima di misurare la qualità di v6.
+
+Per entrambe le versioni la media dei codici è di quattro bit per coefficiente. L'archivio include anche scale, etichette, offset, tabelle, fattori, permutazioni, guadagni, tokenizer e indice.
 
 ## Esecuzione
 
-Servono Linux x86-64 o WSL2, Python 3.12, g++ con C++17 e OpenMP, Bash e curl. Per ripetere l'intera prova sono consigliati 30 GB di spazio libero e almeno 16 GB di RAM. La compilazione abilita le istruzioni disponibili sulla CPU locale. Ricompilare quando si cambia macchina.
+Servono Linux x86-64 o WSL2, Python 3.12, g++ con C++17 e OpenMP, Bash e curl. Per ripetere l'intera prova sono consigliati 35 GB di spazio libero e almeno 16 GB di RAM. La compilazione abilita le istruzioni disponibili sulla CPU locale. Ricompilare quando si cambia macchina.
 
 Da un checkout pulito, nella radice del progetto, preparare l'ambiente e lanciare i test senza scaricare il modello.
 
@@ -45,7 +77,7 @@ Per eseguire il benchmark completo, con il download iniziale di circa 15,23 GB, 
 bash run.sh
 ```
 
-I risultati locali finiscono in `work/results`. Il percorso di generazione legge soltanto l'archivio locale e usa il tokenizer incorporato. Usare archivi di provenienza verificata e al massimo 1.024 token complessivi.
+I risultati locali finiscono in `work/results/primary` per A e `work/results/marginal` per B. Gli archivi sono `work/origami.oq6` e `work/marginal.oq6`. Il percorso di generazione legge soltanto l'archivio locale e usa il tokenizer incorporato. Usare archivi di provenienza verificata e al massimo 1.024 token complessivi.
 
 ```bash
 source env.sh

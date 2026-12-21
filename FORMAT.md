@@ -24,3 +24,15 @@ Una tabella di 4 × 256 scale FP32 con segno è condivisa da tutti i blocchi del
 3. Confrontare i pesi BF16 con il valore ricostruito da D, inclusa la correzione di rango quattro. Sommare la sensibilità nei gruppi fisici di 64 colonne. Per classificare 118.988.800 blocchi con memoria limitata si usano i 16 bit superiori del punteggio FP32 non negativo. I pareggi al confine sono distribuiti deterministicamente con quote esatte.
 4. Quantizzare nuovamente dai pesi BF16. Per ogni precisione si scala la griglia di v5 in proporzione inversa al numero di livelli. Si sceglie una scala con segno fra quelle prossime al picco, minimizzando la distanza quadratica pesata per le energie dei canali. Nelle proiezioni l'errore di arrotondamento viene propagato alle colonne successive tramite la fattorizzazione della covarianza regolarizzata. Il fattore sinistro viene ricalcolato proiettando il nuovo residuo sulle quattro direzioni di v5.
 5. Confrontare la valutazione in blocchi con il percorso incrementale a cache KV. Misurare separatamente qualità e velocità. Il generatore usa la decodifica fusa nel prodotto matrice-vettore con accumuli FP32. Il test di qualità espande una matrice per volta, con la testa di uscita divisa in sezioni.
+
+## Variante B
+
+La variante A mantiene le quote prefissate e assegna i bit secondo la graduatoria globale. Nella variante B le due matrici del vocabolario restano a 4 bit. La scelta limita l'effetto della bassa copertura degli ID nei sei testi di calibrazione. Per ripartire i bit fra le 196 proiezioni si usa la stessa sensibilità, riportando gli scarti dei gruppi a 5 bit di D a un livello stimato a 4 bit. Il modello di distorsione locale usato nella scelta è
+
+```math
+\widetilde D_B(b) = S_B\,4^{b_D-b}.
+```
+
+Per ogni passaggio da 3 a 4, da 4 a 6 e da 6 a 8 bit si stima la riduzione di distorsione per bit aggiuntivo. Le priorità sono rispettivamente 3, 15/32 e 15/512 volte il punteggio riportato a 4 bit. I passaggi hanno rendimenti decrescenti e si scelgono in ordine di priorità. Se il budget finisce con un solo bit per coefficiente di un blocco, si usa il miglior passaggio da 3 a 4 ancora disponibile.
+
+La legge di distorsione e la scelta greedy sono euristiche. A e B modificano insieme il trattamento del vocabolario e la ripartizione delle precisioni. Il confronto non isola il contributo di ciascuna modifica.

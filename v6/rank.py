@@ -133,6 +133,10 @@ def run(stats_path, dest):
                 labels_sha256=fingerprint(dest/"labels.npy"), widths=WIDTHS,
                 percentages=FRACTIONS, cuts=cuts, index=index)
     (dest/"plan.json").write_text(json.dumps(meta, indent=2))
+    sources = {"bins_sha256":fingerprint(dest/"bins.npy"),
+               "recipe_sha256":fingerprint(CACHE.parents[1]/"results"/"xl"/"D_plan.json"),
+               "plan_sha256":fingerprint(dest/"plan.json")}
+    (dest/"provenance.json").write_text(json.dumps(sources, indent=2))
     print("Selected blocks", np.bincount(tags).tolist(), cuts, flush=True)
 
 

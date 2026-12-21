@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="600" viewBox="0 0 1060 600">
+<title>Precisione per famiglia di matrici. Origami v6 su Qwen2.5-7B.</title>
+<rect width="1060" height="600" fill="#f8faf9"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#103332">
+<text x="26" y="41" text-anchor="start" font-size="24" font-weight="700">Distribuzione dei blocchi da 64 pesi</text>
+<text x="26" y="72" text-anchor="start" font-size="15" font-weight="400">Qwen2.5-7B   /   198 matrici   /   118.988.800 blocchi</text>
+<rect x="627.0000" y="34" width="17.0000" height="17" fill="#e0a253"/>
+<text x="652" y="48" text-anchor="start" font-size="15" font-weight="700">3 bit</text>
+<rect x="728.0000" y="34" width="17.0000" height="17" fill="#4475ae"/>
+<text x="753" y="48" text-anchor="start" font-size="15" font-weight="700">4 bit</text>
+<rect x="829.0000" y="34" width="17.0000" height="17" fill="#168479"/>
+<text x="854" y="48" text-anchor="start" font-size="15" font-weight="700">6 bit</text>
+<rect x="930.0000" y="34" width="17.0000" height="17" fill="#423861"/>
+<text x="955" y="48" text-anchor="start" font-size="15" font-weight="700">8 bit</text>
+<text x="150" y="119" text-anchor="start" font-size="17" font-weight="700">v6 A    Quote fisse</text>
+<text x="556" y="119" text-anchor="end" font-size="13" font-weight="400">bit/peso</text>
+<text x="602" y="119" text-anchor="start" font-size="17" font-weight="700">v6 B    Beneficio per bit</text>
+<text x="1008" y="119" text-anchor="end" font-size="13" font-weight="400">bit/peso</text>
+<text x="26" y="160" text-anchor="start" font-size="15" font-weight="400">Embedding</text>
+<rect x="150.0000" y="144" width="339.1593" height="21" fill="#e0a253"/>
+<rect x="489.1593" y="144" width="0.8407" height="21" fill="#423861"/>
+<text x="556" y="160" text-anchor="end" font-size="15" font-weight="700">3,01</text>
+<rect x="602.0000" y="144" width="340.0000" height="21" fill="#4475ae"/>
+<text x="1008" y="160" text-anchor="end" font-size="15" font-weight="700">4,00</text>
+<text x="26" y="201" text-anchor="start" font-size="15" font-weight="400">Query</text>
+<rect x="150.0000" y="185" width="250.3160" height="21" fill="#e0a253"/>
+<rect x="400.3160" y="185" width="51.8959" height="21" fill="#4475ae"/>
+<rect x="452.2120" y="185" width="24.4457" height="21" fill="#168479"/>
+<rect x="476.6576" y="185" width="13.3424" height="21" fill="#423861"/>
+<text x="556" y="201" text-anchor="end" font-size="15" font-weight="700">3,56</text>
+<rect x="602.0000" y="185" width="228.8465" height="21" fill="#e0a253"/>
+<rect x="830.8465" y="185" width="85.5889" height="21" fill="#4475ae"/>
+<rect x="916.4353" y="185" width="22.7543" height="21" fill="#168479"/>
+<rect x="939.1897" y="185" width="2.8103" height="21" fill="#423861"/>
+<text x="1008" y="201" text-anchor="end" font-size="15" font-weight="700">3,49</text>
+<text x="26" y="242" text-anchor="start" font-size="15" font-weight="400">Key</text>
+<rect x="150.0000" y="226" width="139.5205" height="21" fill="#e0a253"/>
+<rect x="289.5205" y="226" width="79.0158" height="21" fill="#4475ae"/>
+<rect x="368.5363" y="226" width="64.6309" height="21" fill="#168479"/>
+<rect x="433.1672" y="226" width="56.8328" height="21" fill="#423861"/>
+<text x="556" y="242" text-anchor="end" font-size="15" font-weight="700">4,64</text>
+<rect x="602.0000" y="226" width="46.0431" height="21" fill="#e0a253"/>
+<rect x="648.0431" y="226" width="134.6929" height="21" fill="#4475ae"/>
+<rect x="782.7360" y="226" width="134.5967" height="21" fill="#168479"/>
+<rect x="917.3327" y="226" width="24.6673" height="21" fill="#423861"/>
+<text x="1008" y="242" text-anchor="end" font-size="15" font-weight="700">4,95</text>
+<text x="26" y="283" text-anchor="start" font-size="15" font-weight="400">Value</text>
+<rect x="150.0000" y="267" width="14.2320" height="21" fill="#e0a253"/>
+<rect x="164.2320" y="267" width="29.6372" height="21" fill="#4475ae"/>
+<rect x="193.8692" y="267" width="91.9032" height="21" fill="#168479"/>
+<rect x="285.7724" y="267" width="204.2276" height="21" fill="#423861"/>
+<text x="556" y="283" text-anchor="end" font-size="15" font-weight="700">6,90</text>
+<rect x="602.0000" y="267" width="3.6816" height="21" fill="#e0a253"/>
+<rect x="605.6816" y="267" width="13.3079" height="21" fill="#4475ae"/>
+<rect x="618.9895" y="267" width="180.1109" height="21" fill="#168479"/>
+<rect x="799.1004" y="267" width="142.8996" height="21" fill="#423861"/>
+<text x="1008" y="283" text-anchor="end" font-size="15" font-weight="700">6,73</text>
+<text x="26" y="324" text-anchor="start" font-size="15" font-weight="400">Output</text>
+<rect x="150.0000" y="308" width="82.8335" height="21" fill="#e0a253"/>
+<rect x="232.8335" y="308" width="110.1946" height="21" fill="#4475ae"/>
+<rect x="343.0281" y="308" width="105.3076" height="21" fill="#168479"/>
+<rect x="448.3358" y="308" width="41.6642" height="21" fill="#423861"/>
+<text x="556" y="324" text-anchor="end" font-size="15" font-weight="700">4,87</text>
+<rect x="602.0000" y="308" width="25.2407" height="21" fill="#e0a253"/>
+<rect x="627.2407" y="308" width="159.8645" height="21" fill="#4475ae"/>
+<rect x="787.1051" y="308" width="149.5841" height="21" fill="#168479"/>
+<rect x="936.6893" y="308" width="5.3107" height="21" fill="#423861"/>
+<text x="1008" y="324" text-anchor="end" font-size="15" font-weight="700">4,87</text>
+<text x="26" y="365" text-anchor="start" font-size="15" font-weight="400">Gate</text>
+<rect x="150.0000" y="349" width="176.7928" height="21" fill="#e0a253"/>
+<rect x="326.7928" y="349" width="102.1475" height="21" fill="#4475ae"/>
+<rect x="428.9403" y="349" width="46.2161" height="21" fill="#168479"/>
+<rect x="475.1564" y="349" width="14.8436" height="21" fill="#423861"/>
+<text x="556" y="365" text-anchor="end" font-size="15" font-weight="700">3,93</text>
+<rect x="602.0000" y="349" width="147.5261" height="21" fill="#e0a253"/>
+<rect x="749.5261" y="349" width="157.0082" height="21" fill="#4475ae"/>
+<rect x="906.5344" y="349" width="33.7367" height="21" fill="#168479"/>
+<rect x="940.2710" y="349" width="1.7290" height="21" fill="#423861"/>
+<text x="1008" y="365" text-anchor="end" font-size="15" font-weight="700">3,78</text>
+<text x="26" y="406" text-anchor="start" font-size="15" font-weight="400">Up</text>
+<rect x="150.0000" y="390" width="133.0630" height="21" fill="#e0a253"/>
+<rect x="283.0630" y="390" width="134.8381" height="21" fill="#4475ae"/>
+<rect x="417.9010" y="390" width="57.3363" height="21" fill="#168479"/>
+<rect x="475.2373" y="390" width="14.7627" height="21" fill="#423861"/>
+<text x="556" y="406" text-anchor="end" font-size="15" font-weight="700">4,12</text>
+<rect x="602.0000" y="390" width="101.9211" height="21" fill="#e0a253"/>
+<rect x="703.9211" y="390" width="199.4799" height="21" fill="#4475ae"/>
+<rect x="903.4010" y="390" width="37.0643" height="21" fill="#168479"/>
+<rect x="940.4653" y="390" width="1.5347" height="21" fill="#423861"/>
+<text x="1008" y="406" text-anchor="end" font-size="15" font-weight="700">3,94</text>
+<text x="26" y="447" text-anchor="start" font-size="15" font-weight="400">Down</text>
+<rect x="150.0000" y="431" width="110.0738" height="21" fill="#e0a253"/>
+<rect x="260.0738" y="431" width="137.7909" height="21" fill="#4475ae"/>
+<rect x="397.8647" y="431" width="71.7929" height="21" fill="#168479"/>
+<rect x="469.6576" y="431" width="20.3424" height="21" fill="#423861"/>
+<text x="556" y="447" text-anchor="end" font-size="15" font-weight="700">4,34</text>
+<rect x="602.0000" y="431" width="74.6888" height="21" fill="#e0a253"/>
+<rect x="676.6888" y="431" width="211.7538" height="21" fill="#4475ae"/>
+<rect x="888.4425" y="431" width="50.9087" height="21" fill="#168479"/>
+<rect x="939.3513" y="431" width="2.6487" height="21" fill="#423861"/>
+<text x="1008" y="447" text-anchor="end" font-size="15" font-weight="700">4,11</text>
+<text x="26" y="488" text-anchor="start" font-size="15" font-weight="400">LM head</text>
+<rect x="150.0000" y="472" width="337.1053" height="21" fill="#e0a253"/>
+<rect x="487.1053" y="472" width="0.7392" height="21" fill="#4475ae"/>
+<rect x="487.8446" y="472" width="0.5983" height="21" fill="#168479"/>
+<rect x="488.4429" y="472" width="1.5571" height="21" fill="#423861"/>
+<text x="556" y="488" text-anchor="end" font-size="15" font-weight="700">3,03</text>
+<rect x="602.0000" y="472" width="340.0000" height="21" fill="#4475ae"/>
+<text x="1008" y="488" text-anchor="end" font-size="15" font-weight="700">4,00</text>
+<rect x="23.0000" y="500" width="1003.0000" height="1" fill="#86a4a4"/>
+<text x="26" y="529" text-anchor="start" font-size="15" font-weight="700">Totale</text>
+<rect x="150.0000" y="513" width="170.0000" height="21" fill="#e0a253"/>
+<rect x="320.0000" y="513" width="102.0000" height="21" fill="#4475ae"/>
+<rect x="422.0000" y="513" width="51.0000" height="21" fill="#168479"/>
+<rect x="473.0000" y="513" width="17.0000" height="21" fill="#423861"/>
+<text x="556" y="529" text-anchor="end" font-size="15" font-weight="700">4,00</text>
+<rect x="602.0000" y="513" width="93.2526" height="21" fill="#e0a253"/>
+<rect x="695.2526" y="513" width="203.1112" height="21" fill="#4475ae"/>
+<rect x="898.3638" y="513" width="40.6461" height="21" fill="#168479"/>
+<rect x="939.0099" y="513" width="2.9901" height="21" fill="#423861"/>
+<text x="1008" y="529" text-anchor="end" font-size="15" font-weight="700">4,00</text>
+<text x="26" y="575" text-anchor="start" font-size="14" font-weight="400">Ogni barra equivale al 100% dei blocchi della famiglia. Le medie si riferiscono ai soli codici dei pesi.</text>
+</g></svg>

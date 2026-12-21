@@ -1,0 +1,61 @@
+{
+  "sha256": "7e2bcd01704cebf243e4802c10c503980fcd84873deb7180ae52ee75d003c753",
+  "bytes": 3996552227,
+  "bits_per_parameter": 4.198270457240167,
+  "category_bytes": {
+    "_tokenizer": 7031645,
+    "vectors": 666624,
+    "q": 3807641600,
+    "offsets": 6779672,
+    "tags": 29747200,
+    "s": 118988800,
+    "lut": 811008,
+    "gain": 2279424,
+    "perm": 2265088,
+    "left": 11124736,
+    "right": 9060352,
+    "padding_and_index": 156078
+  },
+  "v5_sha256": "f6565d0b2520376bfd874cb13706fcdc43487058bbb123ca6abcd94a45fd451b",
+  "cal_sha256": "7111bffaffd8d8cd78072859e12d49a3590eab44e63a1f4ed1bf6b777f1c7c20",
+  "labels_sha256": "1b9eee8fe852f7ab32a360b508a7805ca17b852946ee495e8055770cb84d280d",
+  "widths": [
+    3,
+    4,
+    6,
+    8
+  ],
+  "percentages": [
+    50,
+    30,
+    15,
+    5
+  ],
+  "cuts": [
+    {
+      "bin": 12221,
+      "ties": 168225,
+      "high_in_ties": 30398,
+      "lower_blocks": 59494400
+    },
+    {
+      "bin": 12429,
+      "ties": 183968,
+      "high_in_ties": 97213,
+      "lower_blocks": 95191040
+    },
+    {
+      "bin": 12658,
+      "ties": 26628,
+      "high_in_ties": 22891,
+      "lower_blocks": 113039360
+    }
+  ],
+  "counts": [
+    59494400,
+    35696640,
+    17848320,
+    5949440
+  ],
+  "rank": 4
+}

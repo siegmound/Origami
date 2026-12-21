@@ -105,9 +105,9 @@ class TestSpeed(unittest.TestCase):
                     speed.main()
             self.assertTrue(json.loads((folder/'kv.json').read_text())['passed'])
             d = json.loads((folder/'speed.json').read_text())
-            self.assertEqual(d['pairs'], 6)
+            self.assertEqual(d['pairs'], 8)
             self.assertEqual(d['env']['QTHREADS'], '6')
-            self.assertEqual(len((folder/'speed.csv').read_text().splitlines()), 13)
+            self.assertEqual(len((folder/'speed.csv').read_text().splitlines()), 17)
 
     def test_dense(self):
         prompt = [4, 3, 6, 2, 1]

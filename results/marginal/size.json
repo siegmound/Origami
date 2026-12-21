@@ -1,0 +1,38 @@
+{
+  "sha256": "f3890ee539eaccc31403bde43280b41daf3c960ffa3ac23b2134ae9976eb22d7",
+  "bytes": 3996551229,
+  "bits_per_parameter": 4.19826940886805,
+  "category_bytes": {
+    "_tokenizer": 7031645,
+    "vectors": 666624,
+    "q": 3807641600,
+    "offsets": 6779672,
+    "tags": 29747200,
+    "s": 118988800,
+    "lut": 811008,
+    "gain": 2279424,
+    "perm": 2265088,
+    "left": 11124736,
+    "right": 9060352,
+    "padding_and_index": 155080
+  },
+  "v5_sha256": "f6565d0b2520376bfd874cb13706fcdc43487058bbb123ca6abcd94a45fd451b",
+  "cal_sha256": "7111bffaffd8d8cd78072859e12d49a3590eab44e63a1f4ed1bf6b777f1c7c20",
+  "labels_sha256": "1ac8ac853c35b0b0f4b9d3fc40e4e5ef88fc5033344bad0a202d14e94acf5917",
+  "widths": [
+    3,
+    4,
+    6,
+    8
+  ],
+  "policy": "marginal",
+  "vocabulary_bits": 4,
+  "loss_model": "S4 * 4**(4-b)",
+  "counts": [
+    32635336,
+    71082229,
+    14224802,
+    1046433
+  ],
+  "rank": 4
+}
