@@ -91,3 +91,19 @@ OPENBLAS_NUM_THREADS=1 python v6/generate.py work/origami.oq6 "The capital of Fr
 - Calibrazione su sei estratti di validation da 128 posizioni. Due ulteriori estratti della stessa partizione forniscono i prefissi per la misura della velocità.
 - Test su 58 articoli in inglese. Ogni articolo riparte dal primo token e fornisce 64 predizioni con prefisso vero. I primi 32 e i restanti 26 sono gli stessi della profilazione precedente. I 26 sono separati dal vecchio test v5, ma erano già stati esaminati nella profilazione. Nessuna risposta di test entra nella classifica dei pesi.
 - La perplessità su questi estratti brevi non misura direttamente qualità conversazionale, ragionamento o capacità multilingue. La velocità misura il decode greedy a batch 1, con cache KV calda e prefisso fuori dal cronometro. Il limite di 4 GB riguarda il file, non la RAM massima.
+
+## Prove su modelli più grandi
+
+Il runtime v6 supporta per ora solo il 7B. Per pianificare le prove su Qwen2.5 Base 14B, 32B e 72B, lo script seguente usa la libreria standard di Python e funziona offline.
+
+```bash
+python tools/scale_plan.py
+python tools/scale_plan.py --size 32 --json
+python -m unittest discover -s tools -v
+```
+
+Per verificare la configurazione e l'elenco dei tensori di un checkpoint locale, usare `python tools/scale_plan.py --size 32 --metadata /percorso/checkpoint`. Bastano `config.json` e `model.safetensors.index.json`. Le revisioni dei checkpoint sono nell'output JSON. Il controllo non verifica l'integrità dei pesi.
+
+La stima somma i byte delle matrici a 4 bit medi, dei vettori BF16 e dei dati accessori del formato v6, compreso il tokenizer. Per indice e allineamento usa il costo medio per matrice del 7B A. La cache KV è calcolata in FP32 a batch 1 e 1.024 posizioni. Le stime escludono memoria di lavoro, prestazioni e qualità.
+
+Prima del benchmark serviranno una configurazione per taglia, otto teste KV, RMSNorm a `1e-5` anche nel gradiente, un piano D ricalibrato e limiti di byte proporzionali ai parametri. Per il 72B ogni riga di `down_proj` contiene 462 blocchi da 64 pesi e richiede 116 byte di etichette. Le quote cumulative della politica A produrrebbero 16 byte in eccesso. Il piano segnala entrambi i casi. Il comando `bash run.sh` resta dedicato al 7B.
