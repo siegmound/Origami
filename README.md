@@ -1,4 +1,9 @@
-# Origami v6
+# Origami
+
+- [LLM · Stato della ricerca e prossimi esperimenti](llm/Origami_LLM_Chat.md) e [test della formula sui bit](llm/test_direct_bits.py).
+- [Universal v1.2 · Compressione lossless](universal/v1.2/README.md), [risultati aggregati](universal/v1.2/summary12.csv) e [report HTML da scaricare](universal/v1.2/Origami_v12.html).
+
+## Origami LLM v6
 
 Quantizzazione sperimentale di **Qwen2.5-7B base** per CPU. Ogni blocco di 64 pesi può avere una precisione diversa. Il decoder calcola il prodotto matrice-vettore direttamente dai codici durante la generazione. Per elaborare un prefisso usa invece una matrice FP32 temporanea alla volta.
 

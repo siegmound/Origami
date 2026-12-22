@@ -1,0 +1,4 @@
+-r requirements.txt
+matplotlib==3.10.8
+scikit-learn==1.8.0
+Pillow==13.0.0

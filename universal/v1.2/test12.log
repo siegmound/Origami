@@ -1,0 +1,29 @@
+test_context (test12.Tests12.test_context) ... ok
+test_legacy (test12.Tests12.test_legacy) ... ok
+test_profiles (test12.Tests12.test_profiles) ... ok
+test_arbitrary_input (test_folds11.TestFolds.test_arbitrary_input) ... ok
+test_grid (test_folds11.TestFolds.test_grid) ... ok
+test_invalid_descriptor (test_folds11.TestFolds.test_invalid_descriptor) ... ok
+test_pitches_and_borders (test_folds11.TestFolds.test_pitches_and_borders) ... ok
+test_all_rotations (test_tiles11.TestTiles.test_all_rotations) ... ok
+test_candidates (test_tiles11.TestTiles.test_candidates) ... ok
+test_demo (test_tiles11.TestTiles.test_demo) ... ok
+test_group (test_tiles11.TestTiles.test_group) ... ok
+test_groups_and_ids (test_tiles11.TestTiles.test_groups_and_ids) ... ok
+test_malformed (test_tiles11.TestTiles.test_malformed) ... ok
+test_negative (test_tiles11.TestTiles.test_negative) ... ok
+test_all_bytes (test_universal.Universal.test_all_bytes) ... ok
+test_boundaries (test_universal.Universal.test_boundaries) ... ok
+test_cli_families (test_universal.Universal.test_cli_families) ... ok
+test_codecs (test_universal.Universal.test_codecs) ... ok
+test_no_extension (test_universal.Universal.test_no_extension) ... ok
+test_no_overwrite (test_universal.Universal.test_no_overwrite) ... ok
+test_portable (test_universal.Universal.test_portable) ... ok
+test_repeat (test_universal.Universal.test_repeat) ... ok
+test_short_writes (test_universal.Universal.test_short_writes) ... ok
+test_wrong_inputs (test_universal.Universal.test_wrong_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.160s
+
+OK

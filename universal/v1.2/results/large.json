@@ -1,0 +1,17 @@
+{
+  "raw": 4294967333,
+  "stored": 8943,
+  "sha256": "ee2379aeeebffe5d65d53b6d6664ecf50858fbae820be5da615de9e949e8d70c",
+  "blocks": 513,
+  "selected": {
+    "fold/z9": 4,
+    "repeat": 508,
+    "direct/store": 1
+  },
+  "verified": true,
+  "pack_s": 5.6625159059994985,
+  "unpack_compare_s": 12.578396163000434,
+  "platform": "Linux",
+  "note": "4 blocchi distinti ripetuti 128 volte e coda di 37 byte. Test di capacità, escluso dalle statistiche di compressione.",
+  "max_rss_KiB": 127472
+}

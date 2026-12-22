@@ -1,0 +1,130 @@
+[
+  {
+    "file": "licenza.txt",
+    "group": "testo",
+    "kind": "reale",
+    "origin": "Licenza della distribuzione Matplotlib",
+    "source": 40129,
+    "sha256": "dbb9ad7495a83b0f2f48c94b06e23020587d82f8d1492dcb717fb1ebc2f86c18"
+  },
+  {
+    "file": "stocks.csv",
+    "group": "tabella",
+    "kind": "reale",
+    "origin": "Matplotlib, sample_data/Stocks.csv",
+    "source": 67924,
+    "sha256": "ef6f3bf1a64d5c6c5de702ef154c3fae78fe9df83882ab6bb9c6638bec3cdf47"
+  },
+  {
+    "file": "classification.py",
+    "group": "codice",
+    "kind": "reale",
+    "origin": "scikit-learn, sklearn/metrics/_classification.py",
+    "source": 151176,
+    "sha256": "88cade87eae97aae8214a5b9bdee8bf44a31653d5f72f62de3cef7bff9885c9d"
+  },
+  {
+    "file": "font.ttf",
+    "group": "font",
+    "kind": "reale",
+    "origin": "Matplotlib, DejaVu Sans",
+    "source": 756072,
+    "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  {
+    "file": "membrane.dat",
+    "group": "numerico",
+    "kind": "reale",
+    "origin": "Matplotlib, sample_data/membrane.dat",
+    "source": 48000,
+    "sha256": "ab795b429201a5bb575c6370d5e17090dfcfc317431aa9382f8e881366f43357"
+  },
+  {
+    "file": "topobathy.npz",
+    "group": "compresso",
+    "kind": "reale",
+    "origin": "Matplotlib, sample_data/topobathy.npz",
+    "source": 45224,
+    "sha256": "0244e03291702df45024dcb5cacbc4f3d4cb30d72dfa7fd371c4ac61c42b4fbf"
+  },
+  {
+    "file": "china.jpg",
+    "group": "compresso",
+    "kind": "reale",
+    "origin": "scikit-learn, china.jpg, danielbuechele, CC BY 2.0, https://www.flickr.com/photos/danielbuechele/6061409035/",
+    "source": 196653,
+    "sha256": "8378025ad2519d649d02e32bd98990db4ab572357d9f09841c2fbfbb4fefad29"
+  },
+  {
+    "file": "china.bmp",
+    "group": "raster",
+    "kind": "convertito",
+    "origin": "Conversione BMP con Pillow della fotografia scikit-learn, china.jpg, danielbuechele, CC BY 2.0, https://www.flickr.com/photos/danielbuechele/6061409035/",
+    "source": 819894,
+    "sha256": "7d4df0edbc3c3658128281c7a80716e9cbf66036f18d0b046c9e0174cc69fb74"
+  },
+  {
+    "file": "china.png",
+    "group": "compresso",
+    "kind": "convertito",
+    "origin": "Conversione PNG con Pillow della fotografia scikit-learn, china.jpg, danielbuechele, CC BY 2.0, https://www.flickr.com/photos/danielbuechele/6061409035/",
+    "source": 493343,
+    "sha256": "15dabcfa8cdd25c8cf0408c1409d0296242a5f896e878dc1b0c05bc9200a5026"
+  },
+  {
+    "file": "audio.wav",
+    "group": "audio",
+    "kind": "generato",
+    "origin": "Segnale stereo di prova, 10 s di frequenze crescenti con rumore, PCM 16 bit",
+    "source": 882044,
+    "sha256": "09141fb51907e4f08a0f0839da0c518ea328f33939fdcafda27cf3912fdf025f"
+  },
+  {
+    "file": "inventario.pdf",
+    "group": "documento",
+    "kind": "generato",
+    "origin": "42 pagine di inventario simulato, PDF 1.4 a flussi non compressi",
+    "source": 153322,
+    "sha256": "a8a9f29361637d070440c84c099c97aa5691a7ed00b316d22a856104a525c446"
+  },
+  {
+    "file": "meteo.json",
+    "group": "dati",
+    "kind": "generato",
+    "origin": "8.000 osservazioni meteorologiche simulate",
+    "source": 556597,
+    "sha256": "f752fc5fe5e9b991f3e8bd69c01a32622fcbfd292c806d7f9ce947e578ad2b68"
+  },
+  {
+    "file": "checks.py.gz",
+    "group": "compresso",
+    "kind": "convertito",
+    "origin": "Gzip del sorgente sklearn/utils/estimator_checks.py",
+    "source": 41421,
+    "sha256": "39f603339f7323ba87a596c0efdf91618d1946a409be2071e613c6c29590c7ab"
+  },
+  {
+    "file": "ensemble.zip",
+    "group": "compresso",
+    "kind": "convertito",
+    "origin": "Sorgenti Python di sklearn/ensemble in ZIP DEFLATE",
+    "source": 222067,
+    "sha256": "6b648c088b03234b1b2ce0bb144379839d806de06331db601e0fee23c5a05404"
+  },
+  {
+    "file": "random.bin",
+    "group": "casuale",
+    "kind": "generato",
+    "origin": "Byte pseudocasuali indipendenti, seme 101010",
+    "source": 524288,
+    "sha256": "6186ee13a25f801f76c9813f3207ed11fe7f1d4e648bf6846c8890f2831167f3"
+  },
+  {
+    "file": "risorse.tar",
+    "group": "misto",
+    "kind": "generato",
+    "origin": "TAR senza compressione con sorgenti, immagini e metriche dei font di Matplotlib, esclusi i test e sample_data",
+    "source": 6543360,
+    "sha256": "b7b9e318ee11da386460a20a71faaa0529cbf2b0299ea3a19e75785938acc65b"
+  }
+]
